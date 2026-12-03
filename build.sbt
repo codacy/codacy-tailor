@@ -62,6 +62,8 @@ daemonGroup in Docker := dockerGroup
 
 dockerBaseImage := "amazoncorretto:8-alpine3.17-jre"
 
+dockerEnvVars := Map("JAVA_OPTS" -> "-XX:ActiveProcessorCount=1")
+
 dockerCommands := dockerCommands.value.flatMap {
   case cmd @ Cmd("ADD", _) =>
     List(
